@@ -302,6 +302,80 @@ section[id] { scroll-margin-top: 0; }
 .arte--topo { opacity: .6; }
 .visita { column-gap: clamp(32px, 6vw, 88px); row-gap: 32px; }
 .cartoes { gap: clamp(20px, 3vw, 40px); }
+
+/* ── Escala mais contida no computador ─────────────────────────────────── */
+h2 { font-size: clamp(30px, 3.4vw, 54px); }
+.titulo-abertura { font-size: clamp(36px, 4.6vw, 72px); }
+.destaque { font-size: clamp(22px, 2.4vw, 36px); }
+
+/* ── Tela em pé: o vídeo vira uma faixa que se funde no fundo (sem borda) ── */
+@media (max-aspect-ratio: 1/1) {
+  .cine-canvas {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 14%, rgb(0 0 0 / .45) 22%, #000 32%, #000 48%, transparent 66%);
+            mask-image: linear-gradient(to bottom, transparent 14%, rgb(0 0 0 / .45) 22%, #000 32%, #000 48%, transparent 66%);
+  }
+}
+
+/* ── Celular: tudo mais compacto, com respiro nas laterais ─────────────── */
+@media (max-width: 860px) {
+  :root { --gutter: 24px; }
+  body { font-size: 15px; line-height: 1.6; }
+  h2 { font-size: clamp(26px, 7vw, 32px); margin-bottom: .6em; }
+  h3 { font-size: 19px; }
+  .rotulo { font-size: 11px; margin-bottom: 12px; }
+
+  /* Topo mais baixo */
+  .topo { padding: 12px var(--gutter); }
+  .marca-logo, .topo.rolou .marca-logo { height: 40px; }
+  .menu-cta { padding: 8px 14px; font-size: 13px; }
+
+  /* Abertura */
+  .titulo-abertura { font-size: clamp(32px, 9vw, 40px); }
+  .apoio { font-size: 15px; }
+  .destaque { font-size: clamp(21px, 5.8vw, 26px); }
+  .momento, .momento--direita { bottom: 9vh; }
+  .botao { padding: 14px 24px; font-size: 14px; }
+
+  /* Seções: a imagem fica no alto, como faixa, e o texto entra logo abaixo */
+  .secao { padding: 64px var(--gutter); }
+  #cafezal, #especial, .secao--aromas { padding-top: min(calc(58vw + 8px), 380px); }
+  .secao-grade > .painel, .painel--cabecalho { max-width: 600px; }
+  .arte--direita, .arte--esquerda, .arte--topo {
+    top: 0; bottom: auto; left: 0; right: 0; width: 100%; height: min(72vw, 470px); opacity: .7;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 55%, transparent 96%);
+            mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 55%, transparent 96%);
+  }
+  .arte--fundo { opacity: .35; }
+  .arte--suave { opacity: .22; }
+
+  .passos { gap: 16px; }
+  .passos li { grid-template-columns: 34px 1fr; }
+  .passos li::before { font-size: 19px; }
+
+  /* Aromas em grade 2×2, mais enxuta */
+  .secao--larga { gap: 20px; }
+  .cartoes--aromas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 18px; margin-top: 4px; }
+  .cartoes--aromas h3 { font-size: 18px; gap: 9px; }
+  .cartoes--aromas h3::before { width: 8px; height: 8px; }
+  .cartoes--aromas p { font-size: 14px; line-height: 1.5; }
+
+  /* Visita */
+  .horarios { margin-top: 8px; }
+  .horarios div { padding: 9px 0; }
+  .mapa { min-height: 220px; }
+
+  /* Contato */
+  .form { gap: 12px; margin-top: 16px; }
+  .campo input, .campo textarea { padding: 12px 14px; }
+
+  /* WhatsApp menor, para não cobrir o texto */
+  .whats { width: 50px; height: 50px; }
+  .whats svg { width: 26px; height: 26px; }
+
+  .rodape-painel { justify-content: center; text-align: center; padding: 24px 0; font-size: 13px; }
+  .rodape-painel .marca-logo { height: 52px; }
+}
+@media (max-width: 359px) { .cartoes--aromas { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>

@@ -71,9 +71,16 @@
       if (j < 0 || (j === desenhado && !forcar)) return;
       const img = quadros[j];
       const cw = canvas.width, ch = canvas.height;
-      const escala = Math.max(cw / img.naturalWidth, ch / img.naturalHeight) * 1.015; // "cover", com folga para esconder a borda escura do vídeo
-      const w = img.naturalWidth * escala, h = img.naturalHeight * escala;
-      ctx.drawImage(img, (cw - w) * (celular ? 0.57 : 0.5), (ch - h) / 2, w, h);
+      const iw = img.naturalWidth, ih = img.naturalHeight;
+      const cobrir = Math.max(cw / iw, ch / ih) * 1.015; // "cover", com folga para esconder a borda escura do vídeo
+      // Tela em pé (celular): o "cover" ampliava o vídeo deitado em ~4x e só sobrava a xícara.
+      // Aqui o zoom fica limitado e o vídeo ocupa a parte de cima; o resto se funde no fundo.
+      const emPe = ch > cw;
+      const escala = emPe ? Math.min(cobrir, (cw / iw) * 2.1) : cobrir;
+      const w = iw * escala, h = ih * escala;
+      const y = emPe ? Math.max(0, Math.min(ch - h, ch * 0.4 - h / 2)) : (ch - h) / 2;
+      if (emPe && escala < cobrir) { ctx.fillStyle = "#120c08"; ctx.fillRect(0, 0, cw, ch); }
+      ctx.drawImage(img, (cw - w) * (celular ? 0.57 : 0.5), y, w, h);
       desenhado = j;
     }
 
