@@ -25,14 +25,28 @@
       return (quadros[i] = img);
     };
 
-    // Carrega em passadas (1 a cada 8, depois 1 a cada 4…) para cobrir o filme inteiro cedo
+    // Ao carregar a página: só o 1º quadro e, depois, uma amostra (1 a cada 8) para a rolagem já responder.
+    // O filme completo só é baixado quando a pessoa começa a interagir.
     carregar(0);
     if (!reduzir) {
-      const fila = [];
-      for (const passo of [8, 4, 2, 1]) for (let i = 0; i < total; i += passo) if (!fila.includes(i)) fila.push(i);
-      let k = 0;
-      const lote = () => { for (let n = 0; n < 6 && k < fila.length; n++) carregar(fila[k++]); if (k < fila.length) setTimeout(lote, 40); };
-      lote();
+      const baixar = (fila) => {
+        let k = 0;
+        const lote = () => { for (let n = 0; n < 6 && k < fila.length; n++) carregar(fila[k++]); if (k < fila.length) setTimeout(lote, 40); };
+        lote();
+      };
+      const amostra = () => baixar([...Array(total).keys()].filter((i) => i % 8 === 0));
+      if (document.readyState === "complete") amostra();
+      else addEventListener("load", amostra, { once: true });
+
+      const gatilhos = ["scroll", "pointerdown", "pointermove", "touchstart", "keydown", "wheel"];
+      const tudo = () => {
+        gatilhos.forEach((g) => removeEventListener(g, tudo));
+        const fila = [];
+        for (const passo of [8, 4, 2, 1]) for (let i = 0; i < total; i += passo) if (!fila.includes(i)) fila.push(i);
+        baixar(fila);
+      };
+      gatilhos.forEach((g) => addEventListener(g, tudo, { passive: true }));
+      if (scrollY > 0) tudo();
     }
 
     const pronto = (i) => quadros[i] && quadros[i].complete && quadros[i].naturalWidth;
