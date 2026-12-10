@@ -1,169 +1,198 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Manhattan - Coffee House</title>
-    <link rel="icon" type="image/x-icon" href="img/logo.ico">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manhattan Coffee House · Café especial na Barra da Tijuca</title>
+  <meta name="description" content="Café especial do nosso cafezal em Minas Gerais, servido na Barra da Tijuca, Rio de Janeiro. Aberto de terça a domingo.">
+  <meta property="og:title" content="Manhattan Coffee House">
+  <meta property="og:description" content="Café especial do nosso cafezal em Minas Gerais, servido na Barra da Tijuca.">
+  <meta property="og:image" content="assets/frames/desktop/f_0001.webp">
+  <meta name="theme-color" content="#120c08">
+  <link rel="icon" type="image/x-icon" href="assets/logo.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/frames/desktop/f_0001.webp" media="(min-width: 761px)">
+  <link rel="preload" as="image" href="assets/frames/mobile/f_0001.webp" media="(max-width: 760px)">
+  <link rel="stylesheet" href="estilo.css">
 </head>
-
 <body>
-    <div class="topo">
-        <div class="topo-conteudo">
-            <a href="#banner" class="logo-link">
-                <img src="img/logo.png" alt="Logo Manhattan">
-            </a>
-            <input type="checkbox" id="menu-toggle" class="menu-toggle">
-            <label for="menu-toggle" class="menu-icone" aria-label="Abrir menu">
-                <span></span>
-                <span></span>
-                <span></span>
-            </label>
-            <div class="menu">
-                <a href="#informacoes">INFORMAÇÕES</a>
-                <a href="#contatos">CONTATOS</a>
-                <a href="#horarios">HORÁRIOS</a>
-            </div>
+
+<header class="topo">
+  <a href="#inicio" class="marca" aria-label="Manhattan Coffee House, voltar ao início">
+    <img src="assets/logo.png" alt="Manhattan Coffee House" class="marca-logo" width="440" height="312">
+  </a>
+  <nav class="menu" aria-label="Seções">
+    <a href="#cafezal">O cafezal</a>
+    <a href="#especial">Café especial</a>
+    <a href="#aromas">Aromas</a>
+    <a href="#visite">Horários</a>
+    <a href="#contato" class="menu-cta">Fale conosco</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- ABERTURA: o vídeo toca com a rolagem -->
+  <section id="inicio" class="cine" style="--altura: 440vh">
+    <div class="cine-palco">
+      <canvas class="cine-canvas" aria-hidden="true"></canvas>
+      <div class="cine-vinheta"></div>
+
+      <div class="momento ativo" data-de="0" data-ate="0.28">
+        <div class="painel painel--vidro">
+          <h1 class="titulo-abertura">Manhattan <em>Coffee House</em></h1>
+          <p class="apoio">Café especial na Barra da Tijuca, desde 2023.</p>
         </div>
-    </div>
-
-    <div id="banner" class="parallax parallax-1">
-        <div class="banner-titulo">
-            <h1>MANHATTAN - COFFEE HOUSE</h1>
+      </div>
+      <div class="momento" data-de="0.37" data-ate="0.65">
+        <div class="painel painel--vidro">
+          <p class="destaque">Do nosso cafezal em Minas Gerais até a sua xícara.</p>
         </div>
-    </div>
-
-
-    <div id="informacoes" class="bloco-texto">
-        <h2>EXPERIMENTE O MELHOR CAFÉ DA CIDADE!</h2>
-        <p>O café não é uma simples bebida que foi preparada por alguém. O café é momento e nós mostraremos isso.
-            Frases como “Que tal tomarmos um café?” ou até então “Vamos fazer um café?” são demonstrações de que um
-            dos momentos que mais reforçam os laços para com o próximo está finalmente por acontecer. Fraco ou
-            forte? Com ou sem açúcar? Você deseja açúcar ou adoçante? Estas são frases que ouvimos em vários
-            lugares. Em quase todos os locais onde há pessoas há também café. Parecemos intrínsecos ao café. Aqui na
-            Manhattan serviremos para você com muito carinho o nosso querido e amado Amaro’s Coffe diretamente do
-            nosso cafezal em Minas Gerais. Para todos nós, café é coisa séria e merece todo o cuidado.</p>
-    </div>
-
-    <div class="parallax parallax-2 faixa-frase">
-        <div class="frase-box">
-            <h3>Um bom café é motivo de alegria!</h3>
+      </div>
+      <div class="momento" data-de="0.76" data-ate="1">
+        <div class="painel painel--vidro">
+          <p class="destaque">A vida só começa depois do café.</p>
+          <a href="#visite" class="botao">Venha nos visitar</a>
         </div>
-    </div>
+      </div>
 
-    <div class="bloco-texto">
-        <h2>O QUE É O CAFÉ MANHATTAN?</h2>
-        <p>Segundo a Metodologia de Avaliação Sensorial da SCA (Specialty Coffee Association), usada no mundo todo,
-            um café especial é todo aquele que atinge, no mínimo, 80 pontos na escala de pontuação da metodologia
-            (que vai até 100). O Café Manhattan destaca-se nos atributos fragrância, corpo, harmonia, doçura e
-            sabor, nesse caso, possuindo sabores e aromas que podem ser frutados, herbais, doces como caramelo e
-            chocolate. Podemos fazer uma analogia com o vinho, pois o café Manhattan também pode ser apreciado por
-            suas características sensoriais e não apenas pela cafeína. Através do excelente padrão de cultivo,
-            cuidado pós-colheita e da torra, você poderá experimentar diferentes e deliciosos tipos de café.</p>
+      <div class="cine-dica" aria-hidden="true"><span></span>role</div>
     </div>
+  </section>
 
-    <div class="parallax parallax-3 faixa-frase">
-        <div class="frase-box">
-            <h3>A vida só começa depois do café!</h3>
+  <section id="cafezal" class="secao">
+    <img class="arte arte--direita" src="assets/img/cafezal.webp" alt="" loading="lazy">
+    <div class="secao-grade">
+      <div class="painel revelar">
+        <span class="rotulo">01</span>
+        <h2>Aqui, café é coisa séria</h2>
+        <p>O Amaro’s Coffee vem direto do nosso cafezal em Minas Gerais. Para todos nós, ele merece todo o cuidado, e é servido com muito carinho.</p>
+        <p>Quando alguém pergunta “vamos tomar um café?”, está pedindo um tempo ao seu lado. É esse momento que a gente prepara.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="especial" class="secao">
+    <img class="arte arte--esquerda" src="assets/img/torra.webp" alt="" loading="lazy">
+    <div class="secao-grade secao-grade--direita">
+      <div class="painel revelar">
+        <span class="rotulo">02</span>
+        <h2>Especial começa nos 80 pontos</h2>
+        <p>Na avaliação sensorial da SCA (Specialty Coffee Association), usada no mundo todo, só é café especial o que alcança pelo menos 80 pontos em 100. O Manhattan se destaca em fragrância, corpo, harmonia, doçura e sabor.</p>
+        <ol class="passos">
+          <li><strong>Cultivo</strong><span>Grãos arábica, cultivados com padrão rigoroso para chegar sem defeitos.</span></li>
+          <li><strong>Pós-colheita</strong><span>Cuidado com o grão depois de colhido, para preservar aroma e doçura.</span></li>
+          <li><strong>Torra</strong><span>Quanto mais clara a torra, mais viva a acidez na xícara.</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="aromas" class="secao secao--larga secao--aromas">
+    <img class="arte arte--topo" src="assets/img/aromas.webp" alt="" loading="lazy">
+    <div class="painel painel--cabecalho revelar">
+      <span class="rotulo">03</span>
+      <h2>Quatro aromas no nosso gourmet</h2>
+      <p>Como um bom vinho, o café gourmet Manhattan se aprecia com calma. O blend define o corpo: quanto mais “pesado” na boca, mais encorpado.</p>
+    </div>
+    <div class="cartoes cartoes--aromas">
+      <article class="painel cartao revelar" style="--tom: #efe6cf">
+        <h3>Florado</h3>
+        <p>Leve e perfumado, lembra a flor branca do próprio cafeeiro.</p>
+      </article>
+      <article class="painel cartao revelar" style="--tom: #e79a3c">
+        <h3>Cítrico</h3>
+        <p>Fresco, com uma acidez que lembra casca de laranja.</p>
+      </article>
+      <article class="painel cartao revelar" style="--tom: #8a5434">
+        <h3>Achocolatado</h3>
+        <p>Redondo e doce, na direção do chocolate e do caramelo.</p>
+      </article>
+      <article class="painel cartao revelar" style="--tom: #b8393f">
+        <h3>Frutado</h3>
+        <p>Vivo e adocicado, com memória de frutas vermelhas maduras.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="visite" class="secao secao--larga">
+    <img class="arte arte--fundo" src="assets/img/salao.webp" alt="" loading="lazy">
+    <div class="painel painel--cabecalho revelar">
+      <span class="rotulo">04</span>
+      <h2>Um bom café é motivo de alegria</h2>
+    </div>
+    <div class="visita">
+      <div class="painel revelar">
+        <h3>Horários</h3>
+        <dl class="horarios">
+          <div><dt>Segunda</dt><dd class="fechado">Fechado</dd></div>
+          <div><dt>Terça</dt><dd>09h às 22h</dd></div>
+          <div><dt>Quarta</dt><dd>09h às 22h</dd></div>
+          <div><dt>Quinta</dt><dd>09h às 22h</dd></div>
+          <div><dt>Sexta</dt><dd>09h às 22h</dd></div>
+          <div><dt>Sábado</dt><dd>09h às 22h</dd></div>
+          <div><dt>Domingo</dt><dd>12h às 22h</dd></div>
+        </dl>
+      </div>
+      <div class="painel painel--mapa revelar">
+        <h3>Onde estamos</h3>
+        <p>Av. Ayrton Senna, 3000<br>Barra da Tijuca, Rio de Janeiro</p>
+        <iframe class="mapa" title="Mapa com a localização da Manhattan Coffee House"
+          src="https://www.google.com/maps?q=Av+Ayrton+Senna,+3000,+Barra+da+Tijuca,+Rio+de+Janeiro&output=embed"
+          loading="lazy" allowfullscreen></iframe>
+        <p class="telefone">Telefone e WhatsApp: (21) 99999-5555<br>contato@manhattan.com.br</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contato" class="secao secao--contato">
+    <img class="arte arte--fundo arte--suave" src="assets/img/vapor.webp" alt="" loading="lazy">
+    <div class="painel painel--form revelar">
+      <span class="rotulo">05</span>
+      <h2>Que tal tomarmos um café?</h2>
+      <p>Tire uma dúvida, pergunte sobre os grãos ou só diga oi.</p>
+      <form class="form" novalidate>
+        <div class="campo">
+          <label for="f-nome">Nome</label>
+          <input id="f-nome" name="nome" autocomplete="name" required>
         </div>
-    </div>
-
-    <div class="bloco-texto">
-        <h2>CONHEÇA O CAFÉ GOURMET MANHATTAN?</h2>
-        <p>As características desse tipo do café gourmet da Manhattan são muito marcantes. O seu corpo vai depender
-            da variedade do blend: quanto mais “pesado” ele for na boca, maior o corpo. Quanto menor a sua pesagem,
-            menor o corpo. O nosso café gourmet é o mais bem avaliado no processo de produção, para que ele não
-            venha com nenhum tipo de defeito. O aroma é bem perceptível e o consumidor consegue sentir nitidamente,
-            sendo que ele pode variar entre 4 aromas: florado, cítrico, achocolatado, frutado. Essas variações são
-            consequências dos grãos do tipo Arábica. Tudo isso vai depender da torra, quanto mais clara ela for,
-            maior será a acidez.</p>
-    </div>
-
-
-    <div id="contatos" class="parallax parallax-4 parallax-4">
-        <div class="contatos-titulo">
-            <h2>Contatos e Endereço</h2>
+        <div class="campo">
+          <label for="f-email">E-mail</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" required>
         </div>
-
-        <div class="mapa">
-            <iframe
-                src="https://www.google.com/maps?q=Av+Ayrton+Senna,+3000,+Barra+da+Tijuca,+Rio+de+Janeiro&output=embed"
-                allowfullscreen="" loading="lazy"></iframe>
+        <div class="campo campo--inteiro">
+          <label for="f-tel">WhatsApp</label>
+          <input id="f-tel" name="telefone" type="tel" autocomplete="tel" inputmode="tel" required>
         </div>
-
-        <div class="box-contatos">
-            <p>Telefone &amp; Whatsapp: (21) 99999-5555</p>
-            <p>E-mail: contato@manhattan.com.br</p>
-            <p>Endereço: Av Ayrton Senna, 3000 - Barra da Tijuca - Rio de Janeiro</p>
+        <div class="campo campo--inteiro">
+          <label for="f-msg">Mensagem</label>
+          <textarea id="f-msg" name="mensagem" rows="4"></textarea>
         </div>
+        <input type="text" name="_honey" class="pote" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="submit" class="botao campo--inteiro">Enviar mensagem</button>
+        <p class="form-status campo--inteiro" role="status" aria-live="polite"></p>
+      </form>
     </div>
+  </section>
 
-    <div id="horarios" class="parallax parallax-cafeteria">
-        <div class="horarios-conteudo">
-            <h2>HORÁRIOS DE FUNCIONAMENTO</h2>
-            <ul>
-                <li>
-                    <h3>SEGUNDA</h3>
-                    <div></div>
-                    <span>FECHADO</span>
-                </li>
-                <li>
-                    <h3>TERÇA</h3>
-                    <div></div>
-                    <p>09:00 - 22:00</p>
-                </li>
-                <li>
-                    <h3>QUARTA</h3>
-                    <div></div>
-                    <p>09:00 - 22:00</p>
-                </li>
-                <li>
-                    <h3>QUINTA</h3>
-                    <div></div>
-                    <p>09:00 - 22:00</p>
-                </li>
-                <li>
-                    <h3>SEXTA</h3>
-                    <div></div>
-                    <p>09:00 - 22:00</p>
-                </li>
-                <li>
-                    <h3>SÁBADO</h3>
-                    <div></div>
-                    <p>09:00 - 22:00</p>
-                </li>
-                <li>
-                    <h3>DOMINGO</h3>
-                    <div></div>
-                    <p>12:00 - 22:00</p>
-                </li>
-            </ul>
-        </div>
-    </div>
+</main>
 
-    <div id="rodape">
-        <p>&copy; Manhattan - Coffee House - Todos os direitos reservados</p>
-        <p>Desenvolvido por <span class="texto-destaque">Paulo Silva</span></p>
-        <a href="#banner" class="seta-topo">
-            <img src="img/seta-para-cima.png" alt="Voltar ao topo">
-        </a>
-    </div>
+<footer class="rodape">
+  <div class="painel rodape-painel">
+    <img src="assets/logo.png" alt="Manhattan Coffee House" class="marca-logo" width="440" height="312" loading="lazy">
+    <span>Barra da Tijuca, Rio de Janeiro</span>
+    <span>© <span data-ano></span> Manhattan Coffee House</span>
+    <span>Desenvolvido por <strong>Paulo Silva</strong></span>
+  </div>
+</footer>
 
-    <script>
-        const menuToggle = document.getElementById('menu-toggle');
-        const menuLinks = document.querySelectorAll('.menu a');
+<a class="whats" href="https://wa.me/5521999995555" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.1c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.6 12.7-12.6S23 3 16 3Zm0 23.1c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.2 1.3-4-.3-.4a10.4 10.4 0 0 1-1.6-5.6C5.5 9.8 10.2 5.2 16 5.2s10.5 4.6 10.5 10.4S21.8 26.1 16 26.1Zm5.8-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4Z"/></svg>
+</a>
 
-        menuLinks.forEach(function (link) {
-            link.addEventListener('click', function () {
-                if (menuToggle) {
-                    menuToggle.checked = false;
-                }
-            });
-        });
-    </script>
-
+<script src="config.js"></script>
+<script src="app.js"></script>
 </body>
-
 </html>
